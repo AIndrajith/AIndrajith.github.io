@@ -8,20 +8,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #080a10; --surface: #0e1018; --accent: #00ffe7; --accent2: #ff3c6f;
-    --gold: #f5c842; --text: #e8eaf0; --muted: #565b75; --border: rgba(255,255,255,0.07);
-  }
-  html { scroll-behavior: smooth; overflow-x: hidden; }
-  body { background: var(--bg); color: var(--text); font-family: 'Space Mono', monospace; cursor: none; overflow-x: hidden; }
-  #cursor { position: fixed; top:0; left:0; z-index:9999; pointer-events:none; }
+  :root { --bg:#080a10; --surface:#0e1018; --accent:#00ffe7; --accent2:#ff3c6f; --gold:#f5c842; --text:#e8eaf0; --muted:#565b75; --border:rgba(255,255,255,0.07); }
+  html { scroll-behavior:smooth; overflow-x:hidden; }
+  body { background:var(--bg); color:var(--text); font-family:'Space Mono',monospace; cursor:none; overflow-x:hidden; }
+  #cursor { position:fixed; top:0; left:0; z-index:9999; pointer-events:none; }
   .c-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); position:absolute; transform:translate(-50%,-50%); box-shadow:0 0 12px var(--accent); }
   .c-ring { width:36px; height:36px; border-radius:50%; border:1.5px solid var(--accent); position:absolute; transform:translate(-50%,-50%); transition:width .3s,height .3s,border-color .3s,opacity .3s; opacity:.5; }
   body.hovering .c-ring { width:60px; height:60px; border-color:var(--accent2); opacity:.8; }
   body::before { content:''; position:fixed; inset:0; z-index:9998; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; opacity:.4; }
   ::-webkit-scrollbar { width:4px; } ::-webkit-scrollbar-track { background:var(--bg); } ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
 
-  /* NAV */
   nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:28px 60px; mix-blend-mode:difference; }
   .nav-logo { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:4px; color:#fff; }
   .nav-links { display:flex; gap:40px; }
@@ -29,7 +25,6 @@
   .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .4s cubic-bezier(.77,0,.175,1); }
   .nav-links a:hover { color:#fff; } .nav-links a:hover::after { transform:scaleX(1); }
 
-  /* HERO */
   #hero { position:relative; height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; }
   #scene { position:absolute; inset:0; perspective:900px; pointer-events:none; }
   .geo { position:absolute; transform-style:preserve-3d; animation:floatGeo 8s ease-in-out infinite; }
@@ -69,14 +64,12 @@
   @keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.5);opacity:.3}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 
-  /* SHARED */
   .sec { padding:120px 60px; max-width:1400px; margin:0 auto; }
   .sec-0 { padding:0 60px 120px; max-width:1400px; margin:0 auto; }
   .section-label{font-size:.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:16px}
   .section-label::before{content:'';width:40px;height:1px;background:var(--accent)}
   .section-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:2px;margin-bottom:60px}
 
-  /* ABOUT */
   #about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
   .about-visual{position:relative;aspect-ratio:1}
   .about-avatar{width:100%;border-radius:2px;background:var(--surface);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
@@ -101,7 +94,6 @@
   .stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--accent);line-height:1}
   .stat-label{font-size:.6rem;letter-spacing:2px;color:var(--muted);margin-top:6px;text-transform:uppercase}
 
-  /* EXPERIENCE */
   .timeline{position:relative;padding-left:32px}
   .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent)}
   .tl-item{position:relative;margin-bottom:48px}
@@ -116,7 +108,6 @@
   .tl-bullets li{font-size:.72rem;line-height:1.8;color:rgba(232,234,240,.65);padding-left:20px;position:relative;margin-bottom:6px}
   .tl-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
 
-  /* PROJECTS */
   .proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
   .project{background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;cursor:none;transition:border-color .4s,transform .4s}
   .project:hover{border-color:rgba(0,255,231,.4);transform:translateY(-6px)}
@@ -129,32 +120,27 @@
   .bg3{background:linear-gradient(135deg,#1a1a08,#282800,#f5c842 200%)}
   .proj-3d{position:relative;z-index:2;width:80px;height:80px;transform-style:preserve-3d;animation:pSpin 10s linear infinite}
   @keyframes pSpin{from{transform:rotateX(15deg) rotateY(0)}to{transform:rotateX(15deg) rotateY(360deg)}}
-  .pf{position:absolute;inset:0;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03)}
-  .pf-fr{transform:translateZ(40px)} .pf-ba{transform:rotateY(180deg) translateZ(40px)}
-  .pf-le{transform:rotateY(-90deg) translateZ(40px)} .pf-ri{transform:rotateY(90deg) translateZ(40px)}
-  .pf-to{transform:rotateX(90deg) translateZ(40px)} .pf-bo{transform:rotateX(-90deg) translateZ(40px)}
+  .pf{position:absolute;inset:0;border:1.5px solid var(--pc,rgba(255,255,255,.2));background:rgba(255,255,255,.03)}
   .proj-info{padding:26px}
   .proj-num{font-size:.55rem;letter-spacing:3px;color:var(--muted);margin-bottom:8px}
   .proj-title{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.25rem;margin-bottom:10px}
   .proj-desc{font-size:.68rem;line-height:1.8;color:rgba(232,234,240,.6)}
+  .proj-desc li{margin-left:16px;margin-bottom:6px}
   .proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
   .tag{font-size:.52rem;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--border);color:var(--muted)}
+
   .proj-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);text-decoration:none;transition:gap .3s}
   .proj-link:hover{gap:16px} .proj-link::after{content:'→'}
 
-  /* SKILLS */
-  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  .skill-item{padding:30px 26px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px;transition:background .4s}
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+  .skill-item{padding:30px 26px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px;transition:background .4s}
   .skill-item:hover{background:rgba(0,255,231,.03)}
   .skill-icon{font-size:1.6rem;line-height:1;filter:grayscale(.5);transition:filter .3s,transform .3s}
   .skill-item:hover .skill-icon{filter:none;transform:scale(1.15) rotate(-5deg)}
   .skill-name{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2px}
-  .skill-bar-wrap{height:2px;background:var(--border)}
-  .skill-bar{height:100%;background:linear-gradient(to right,var(--accent),var(--accent2));width:0;transition:width 1.2s cubic-bezier(.25,.46,.45,.94);position:relative}
-  .skill-bar::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
-  .skill-pct{font-size:.6rem;letter-spacing:2px;color:var(--muted)}
+  .skill-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .skill-tags .tag{border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.6)}
 
-  /* EDUCATION */
   .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
   .edu-card{padding:34px 26px;background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
   .edu-card:hover{border-color:var(--accent);transform:translateY(-4px)}
@@ -165,7 +151,6 @@
   .edu-school{font-size:.63rem;color:var(--muted)}
   .edu-detail{font-size:.58rem;color:rgba(232,234,240,.45);margin-top:8px;line-height:1.7}
 
-  /* CERTS */
   .certs-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .cert-item{padding:24px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;gap:18px;transition:border-color .3s}
   .cert-item:hover{border-color:var(--gold)}
@@ -174,7 +159,6 @@
   .cert-provider{font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:4px}
   .cert-status{font-size:.5rem;letter-spacing:2px;color:var(--muted);padding:2px 8px;border:1px solid var(--border);margin-top:6px;display:inline-block}
 
-  /* INTERESTS */
   .interests-row{display:flex;gap:16px;flex-wrap:wrap}
   .int-card{padding:28px;background:var(--surface);border:1px solid var(--border);flex:1;min-width:180px;transition:border-color .3s,transform .3s}
   .int-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
@@ -182,7 +166,6 @@
   .int-name{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;margin-bottom:6px}
   .int-desc{font-size:.63rem;color:var(--muted);line-height:1.7}
 
-  /* CONTACT */
   #contact{text-align:center;padding:140px 60px;position:relative}
   #contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,255,231,.04) 0%,transparent 60%);pointer-events:none}
   .contact-email{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3.5vw,3rem);letter-spacing:4px;color:var(--text);text-decoration:none;display:inline-block;position:relative;transition:color .4s;word-break:break-all}
@@ -194,7 +177,6 @@
   .social-link{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
   .social-link:hover{color:var(--text)}
 
-  /* MARQUEE */
   .marquee-wrap{overflow:hidden;padding:34px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
   .marquee-inner{display:flex;gap:60px;animation:marquee 22s linear infinite;white-space:nowrap}
   .marquee-inner:hover{animation-play-state:paused}
@@ -202,11 +184,9 @@
   .marquee-dot{color:var(--accent)}
   @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  /* REVEAL */
   .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94)}
   .reveal.visible{opacity:1;transform:translateY(0)}
   .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
-
   footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 
   @media(max-width:900px){
@@ -215,7 +195,7 @@
     #about{grid-template-columns:1fr}
     .proj-grid{grid-template-columns:1fr}
     .p1,.p2,.p3,.p4{grid-column:span 1}
-    .skills-grid,.edu-grid{grid-template-columns:1fr 1fr}
+    .skills-grid,.edu-grid{grid-template-columns:1fr}
     .certs-row{grid-template-columns:1fr}
     footer{flex-direction:column;gap:12px;text-align:center}
   }
@@ -225,32 +205,25 @@
 
 <div id="cursor"><div class="c-dot"></div><div class="c-ring"></div></div>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">ID</div>
   <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#work">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
   <div id="scene">
-    <div class="geo geo-1"><div class="cube"><div class="face f-front"></div><div class="face f-back"></div><div class="face f-left"></div><div class="face f-right"></div><div class="face f-top"></div><div class="face f-bottom"></div></div></div>
-    <div class="geo geo-2"><div class="cube"><div class="face f-front"></div><div class="face f-back"></div><div class="face f-left"></div><div class="face f-right"></div><div class="face f-top"></div><div class="face f-bottom"></div></div></div>
-    <div class="geo geo-3"><div class="cube"><div class="face f-front"></div><div class="face f-back"></div><div class="face f-left"></div><div class="face f-right"></div><div class="face f-top"></div><div class="face f-bottom"></div></div></div>
+    <div class="geo geo-1"><div class="cube"></div></div>
+    <div class="geo geo-2"><div class="cube"></div></div>
+    <div class="geo geo-3"><div class="cube"></div></div>
     <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
   </div>
   <div id="particles"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Aspiring Python Developer · Associate Software Engineer</div>
+    <div class="hero-eyebrow">AI/ML Engineer · Associate Software Engineer</div>
     <div class="hero-name">Indrajith<br>Deegalla</div>
-    <div class="hero-title">Building scalable applications at the intersection of FastAPI precision & modern React UI</div>
+    <div class="hero-title">Building LLM-powered applications and agents with Python, FastAPI & LangGraph</div>
     <div class="hero-location">📍 <span>Kurunegala</span>, Sri Lanka</div>
     <div class="hero-ctas">
       <a href="#work" class="hero-cta"><span>View Projects</span></a>
@@ -260,22 +233,13 @@
   <div class="scroll-indicator"><div class="scroll-line"></div><span>scroll</span></div>
 </section>
 
-<!-- MARQUEE -->
 <div class="marquee-wrap"><div class="marquee-inner" id="marqueeInner"></div></div>
 
-<!-- ABOUT -->
 <section id="about" class="sec">
   <div class="about-visual reveal">
     <div class="about-avatar">
       <div class="avatar-glow"></div>
-      <div class="avatar-3d">
-        <div class="avatar-face" style="transform:translateZ(70px)"></div>
-        <div class="avatar-face" style="transform:rotateY(180deg) translateZ(70px)"></div>
-        <div class="avatar-face" style="transform:rotateY(-90deg) translateZ(70px)"></div>
-        <div class="avatar-face" style="transform:rotateY(90deg) translateZ(70px)"></div>
-        <div class="avatar-face" style="transform:rotateX(90deg) translateZ(70px)"></div>
-        <div class="avatar-face" style="transform:rotateX(-90deg) translateZ(70px)"></div>
-      </div>
+      <div class="avatar-3d"></div>
       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(0,255,231,0.15);letter-spacing:4px;z-index:3;">ID</div>
     </div>
     <div class="about-frame"></div>
@@ -283,8 +247,8 @@
   <div class="about-text">
     <div class="section-label reveal">About me</div>
     <h2 class="section-heading reveal d1">Who I am</h2>
-    <p class="reveal d2">Computer Science undergraduate with hands-on experience in <strong>Python backend development</strong> using FastAPI and Docker. Built scalable applications supporting <strong>29,000+ users</strong> in production environments.</p>
-    <p class="reveal d3">Currently an <strong>Associate Software Engineer at Talentfort Pvt Ltd</strong>, and concurrently pursuing Advanced AI & Software Engineering at C-Clarke International Institute. Actively learning AI/ML through practical projects.</p>
+    <p class="reveal d2">Computer Science graduate from the <strong>University of Ruhuna</strong> with <strong>1+ year of professional software engineering experience</strong>, now focused on AI and ML engineering.</p>
+    <p class="reveal d3">I build <strong>LLM-powered applications and agents</strong> with Python, FastAPI, LangGraph and Pydantic, and have contributed to production portals serving <strong>29,000+ users</strong>. Currently an Associate Software Engineer at Talentfort Pvt Ltd, and studying Advanced AI & Software Engineering at C-Clarke International Institute.</p>
     <div class="chips reveal d3">
       <a href="mailto:indrajith12378@gmail.com" class="chip"><span class="chip-i">✉</span>indrajith12378@gmail.com</a>
       <a href="tel:+94717340365" class="chip"><span class="chip-i">☎</span>+94 71 734 0365</a>
@@ -292,226 +256,165 @@
     </div>
     <div class="stats">
       <div class="stat reveal d1"><div class="stat-num" data-val="29">0</div><div class="stat-label">K+ Users</div></div>
-      <div class="stat reveal d2"><div class="stat-num" data-val="3">0</div><div class="stat-label">Major Projects</div></div>
-      <div class="stat reveal d3"><div class="stat-num" data-val="5">0</div><div class="stat-label">Tech Stacks</div></div>
+      <div class="stat reveal d2"><div class="stat-num" data-val="10">0</div><div class="stat-label">+ Projects Delivered</div></div>
+      <div class="stat reveal d3"><div class="stat-num" data-val="4">0</div><div class="stat-label">AI/ML Projects</div></div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section id="experience" class="sec-0">
   <div class="section-label reveal">Career</div>
   <h2 class="section-heading reveal d1">Experience</h2>
   <div class="timeline">
     <div class="tl-item reveal">
-      <div class="tl-meta">
-        <div class="tl-date">Nov 2025 – Present</div>
-        <div class="tl-company">Talentfort Pvt Ltd</div>
-      </div>
+      <div class="tl-meta"><div class="tl-date">Nov 2025 – Nov 2026</div><div class="tl-company">Talentfort Pvt Ltd</div></div>
       <div class="tl-role">Associate Software Engineer</div>
       <ul class="tl-bullets">
-        <li>Developed scalable frontend systems using React and Tailwind CSS</li>
-        <li>Integrated ServiceDesk Plus with Active Directory, automating workflows and improving helpdesk efficiency</li>
-        <li>Automated ticket workflows, significantly reducing manual effort across support operations</li>
-        <li>Built dashboards and reporting tools for performance tracking</li>
+        <li>Built responsive full-stack web apps with React.js, Node.js, Express.js, Tailwind CSS and Vite</li>
+        <li>Developed RESTful APIs and managed schemas, migrations and transactions using Prisma ORM, PostgreSQL and MySQL</li>
+        <li>Implemented JWT authentication, role-based access control and session management</li>
+        <li>Managed AWS S3 file storage and tested APIs with Postman and Hoppscotch</li>
+        <li>Conducted code reviews and optimised application performance in Agile/Scrum teams</li>
+        <li>Delivered 10+ projects including Talexa One Dashboard, Synera RMS/PMS, CBEU Member Portal (<strong style="color:var(--text)">29,000+ users</strong>), SLADC System and the Talentfort corporate website</li>
       </ul>
     </div>
     <div class="tl-item intern reveal d1">
-      <div class="tl-meta">
-        <div class="tl-date">May 2025 – Nov 2025</div>
-        <div class="tl-company">Talentfort Pvt Ltd</div>
-      </div>
+      <div class="tl-meta"><div class="tl-date">May 2025 – Nov 2025</div><div class="tl-company">Talentfort Pvt Ltd</div></div>
       <div class="tl-role">Intern Software Engineer</div>
       <ul class="tl-bullets">
-        <li>Engineered the CBEU Portal managing <strong style="color:var(--text)">29,000+ users</strong> across Admin and Member portals with high performance and reliability</li>
-        <li>Implemented authentication and RESTful APIs, improving application performance and usability</li>
+        <li>Developed front-end features with React.js, Tailwind CSS, HTML5 and CSS3</li>
+        <li>Built and tested REST APIs with Node.js, Express.js, Postman and Hoppscotch, using PostgreSQL, MySQL and Prisma ORM for schemas and migrations</li>
+        <li>Collaborated in Agile sprints using Git and GitHub; converted to full-time Associate Software Engineer</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="work" class="sec-0">
   <div class="section-label reveal">Selected Work</div>
   <h2 class="section-heading reveal d1">Projects</h2>
   <div class="proj-grid">
 
     <div class="project p1 reveal">
-      <div class="proj-vis">
-        <div class="proj-bg bg1"></div>
-        <div class="proj-3d"><div class="pf pf-fr"></div><div class="pf pf-ba"></div><div class="pf pf-le"></div><div class="pf pf-ri"></div><div class="pf pf-to"></div><div class="pf pf-bo"></div></div>
-      </div>
+      <div class="proj-vis"><div class="proj-bg bg1"></div><div class="proj-3d"></div></div>
       <div class="proj-info">
-        <div class="proj-num">01 · Feb 2026 – Present · Personal</div>
-        <div class="proj-title">Online Multiplayer Chess Platform</div>
-        <div class="proj-desc">Real-time multiplayer chess with low-latency move synchronisation between concurrent users. Includes a full game state validation and rule engine; services containerised for deployment consistency and scalability.</div>
-        <div class="proj-tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">WebSockets</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">JWT</span>
-        </div>
-        <a href="#" class="proj-link">View project</a>
+        <div class="proj-num">Dec 2026 – Present</div>
+        <div class="proj-title">Vision Transformer (ViT) in PyTorch</div>
+        <ul class="proj-desc">
+          <li>Implemented the Vision Transformer from the original paper ("An Image is Worth 16x16 Words"), including patch embedding, class token, positional embeddings, and pre-LayerNorm encoder blocks with residual connections.</li>
+          <li>Trained and evaluated on MNIST, reaching 96.9% test accuracy with a 19K-parameter model.</li>
+        </ul>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">PyTorch</span></div><a href="https://github.com/AIndrajith/Vision_Transformer_on_MNIST" class="proj-link" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
 
     <div class="project p2 reveal d1">
-      <div class="proj-vis">
-        <div class="proj-bg bg2"></div>
-        <div class="proj-3d" style="animation-direction:reverse;animation-duration:8s;">
-          <div class="pf pf-fr" style="border-color:rgba(255,60,111,.35)"></div><div class="pf pf-ba" style="border-color:rgba(255,60,111,.35)"></div>
-          <div class="pf pf-le" style="border-color:rgba(255,60,111,.35)"></div><div class="pf pf-ri" style="border-color:rgba(255,60,111,.35)"></div>
-          <div class="pf pf-to" style="border-color:rgba(255,60,111,.35)"></div><div class="pf pf-bo" style="border-color:rgba(255,60,111,.35)"></div>
-        </div>
-      </div>
+      <div class="proj-vis"><div class="proj-bg bg2"></div><div class="proj-3d" style="animation-direction:reverse;animation-duration:8s;--pc:rgba(255,60,111,.35)"></div></div>
       <div class="proj-info">
-        <div class="proj-num">02 · Jan 2026 – Present · Personal</div>
-        <div class="proj-title">ERP Full-Stack System</div>
-        <div class="proj-desc">Modular ERP with FastAPI backend and React frontend supporting inventory, HR, and CRM workflows. Normalised DB schemas and role-based JWT security.</div>
-        <div class="proj-tags">
-          <span class="tag">Python</span><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">FastAPI</span><span class="tag">MySQL</span><span class="tag">Docker</span>
-        </div>
-        <a href="#" class="proj-link">View project</a>
+        <div class="proj-num">Dec 2026 – Present</div>
+        <div class="proj-title">Adaptive RAG</div>
+        <ul class="proj-desc">
+          <li>Developed an Adaptive RAG pipeline with LangChain and LangGraph, using LLM-based query enrichment and semantic document retrieval.</li>
+          <li>Added context relevance evaluation and conditional routing between document-based generation and Tavily web search when retrieved information is insufficient.</li>
+          <li>Integrated OpenRouter-hosted LLMs and embedding models for context-aware question answering.</li>
+        </ul>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">OpenRouter</span><span class="tag">Tavily</span></div><a href="https://github.com/AIndrajith/Adaptive_RAG" class="proj-link" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
 
     <div class="project p3 reveal d1">
-      <div class="proj-vis">
-        <div class="proj-bg bg3"></div>
-        <div class="proj-3d" style="animation-duration:13s;">
-          <div class="pf pf-fr" style="border-color:rgba(245,200,66,.35)"></div><div class="pf pf-ba" style="border-color:rgba(245,200,66,.35)"></div>
-          <div class="pf pf-le" style="border-color:rgba(245,200,66,.35)"></div><div class="pf pf-ri" style="border-color:rgba(245,200,66,.35)"></div>
-          <div class="pf pf-to" style="border-color:rgba(245,200,66,.35)"></div><div class="pf pf-bo" style="border-color:rgba(245,200,66,.35)"></div>
-        </div>
-      </div>
+      <div class="proj-vis"><div class="proj-bg bg3"></div><div class="proj-3d" style="animation-duration:13s;--pc:rgba(245,200,66,.35)"></div></div>
       <div class="proj-info">
-        <div class="proj-num">03 · May 2025 – Present · Talentfort</div>
-        <div class="proj-title">CBEU Portal</div>
-        <div class="proj-desc">High-traffic web portals for Ceylon Bank Employee Union, serving 29,000+ users across Admin and Member portals. Optimised for performance and responsiveness across all devices.</div>
-        <div class="proj-tags">
-          <span class="tag">React JS</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">MySQL</span>
-        </div>
-        <a href="#" class="proj-link">View project</a>
+        <div class="proj-num">Mar 2026 – Present</div>
+        <div class="proj-title">CSE News Analysis Agent</div>
+        <ul class="proj-desc">
+          <li>Built an autonomous LangGraph agent that collects Sri Lankan financial news, deduplicates it, and classifies stories into 16 CSE sectors using LLMs (Gemini, OpenAI, Anthropic) with Pydantic-validated output.</li>
+          <li>Scores weighted sector sentiment and generates daily Markdown briefs, backed by SQLite storage and an offline pytest suite.</li>
+        </ul>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Pydantic</span><span class="tag">SQLite</span><span class="tag">LLM APIs</span></div><a href="https://github.com/AIndrajith/cse-news-agent" class="proj-link" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
 
-    <div class="project p4 reveal" style="display:flex;align-items:center;justify-content:center;min-height:160px;border-style:dashed;opacity:.45;">
-      <div style="text-align:center;padding:40px;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:4px;color:var(--muted);">Next Project</div>
-        <div style="font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:8px;">Coming Soon</div>
+    <div class="project p4 reveal d2">
+      <div class="proj-vis"><div class="proj-bg bg1"></div><div class="proj-3d" style="animation-duration:11s;--pc:rgba(0,255,231,.35)"></div></div>
+      <div class="proj-info">
+        <div class="proj-num">Dec 2026</div>
+        <div class="proj-title">Crypto Analysis Tool</div>
+        <ul class="proj-desc">
+          <li>Built a REST API that pulls live market data from CoinGecko and uses an LLM to generate structured coin analyses and multi-coin comparisons.</li>
+          <li>Enforced strict JSON schemas on LLM outputs with Pydantic v2, with error handling for malformed or invalid responses.</li>
+          <li>Designed prompts and response models for sentiment, key factors, and comparison outputs.</li>
+        </ul>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">OpenRouter (Llama 3.3 70B)</span></div><a href="https://github.com/AIndrajith/Crypto_Analysis_AI_Tool" class="proj-link" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
 
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills" class="sec-0">
   <div class="section-label reveal">Expertise</div>
-  <h2 class="section-heading reveal d1">Tech Stack</h2>
+  <h2 class="section-heading reveal d1">Skills</h2>
   <div class="skills-grid">
-    <div class="skill-item reveal"><div class="skill-icon">🐍</div><div class="skill-name">Python / FastAPI</div><div class="skill-bar-wrap"><div class="skill-bar" data-pct="90"></div></div><div class="skill-pct">90%</div></div>
-    <div class="skill-item reveal d1"><div class="skill-icon">⚛</div><div class="skill-name">React / Tailwind</div><div class="skill-bar-wrap"><div class="skill-bar" data-pct="85"></div></div><div class="skill-pct">85%</div></div>
-    <div class="skill-item reveal d2"><div class="skill-icon">🐳</div><div class="skill-name">Docker / CI-CD</div><div class="skill-bar-wrap"><div class="skill-bar" data-pct="80"></div></div><div class="skill-pct">80%</div></div>
-    <div class="skill-item reveal d1"><div class="skill-icon">🗄</div><div class="skill-name">MySQL / PostgreSQL</div><div class="skill-bar-wrap"><div class="skill-bar" data-pct="82"></div></div><div class="skill-pct">82%</div></div>
-    <div class="skill-item reveal d2"><div class="skill-icon">🔐</div><div class="skill-name">REST APIs / JWT</div><div class="skill-bar-wrap"><div class="skill-bar" data-pct="88"></div></div><div class="skill-pct">88%</div></div>
-    <div class="skill-item reveal d3"><div class="skill-icon">🤖</div><div class="skill-name">AI / ML</div><div class="skill-bar-wrap"><div class="skill-bar" data-pct="58"></div></div><div class="skill-pct">58% (Learning)</div></div>
-  </div>
-  <!-- Extra tech tags -->
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;" class="reveal">
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">Java</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">C / C++</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">MongoDB</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">Git / GitHub</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">GitHub Actions</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">AWS S3</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">Microservices</span>
-    <span class="tag" style="border-color:rgba(0,255,231,.25);color:rgba(232,234,240,.5)">Async Programming</span>
+    <div class="skill-item reveal"><div class="skill-icon">💻</div><div class="skill-name">Languages</div><div class="skill-tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C / C++</span></div></div>
+    <div class="skill-item reveal d1"><div class="skill-icon">🧰</div><div class="skill-name">Development & Deployment Tools</div><div class="skill-tags"><span class="tag">Git & GitHub</span><span class="tag">Jupyter</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">AWS S3</span></div></div>
+    <div class="skill-item reveal d1"><div class="skill-icon">🧱</div><div class="skill-name">Frameworks & Libraries</div><div class="skill-tags"><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">React</span></div></div>
+    <div class="skill-item reveal d2"><div class="skill-icon">🤖</div><div class="skill-name">Technical Competencies</div><div class="skill-tags"><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Agentic AI</span><span class="tag">Backend & API Development</span><span class="tag">Microservices</span><span class="tag">Async Programming</span></div></div>
   </div>
 </section>
 
-<!-- EDUCATION -->
 <section id="education" class="sec-0">
   <div class="section-label reveal">Academic</div>
   <h2 class="section-heading reveal d1">Education</h2>
   <div class="edu-grid">
-    <div class="edu-card reveal">
-      <div class="edu-year">2022 – Present</div>
-      <div class="edu-degree">Bachelor of Computer Science</div>
-      <div class="edu-school">University of Ruhuna</div>
-    </div>
-    <div class="edu-card reveal d1">
-      <div class="edu-year">2026 – Present</div>
-      <div class="edu-degree">Advanced AI & Software Engineering</div>
-      <div class="edu-school">C-Clarke International Institute</div>
-    </div>
-    <div class="edu-card reveal d2">
-      <div class="edu-year">G.C.E. (A/L)</div>
-      <div class="edu-degree">Combined Mathematics & ICT</div>
-      <div class="edu-school">Prakramabahu National School, Polgahawela</div>
-      <div class="edu-detail">Combined Mathematics: A &nbsp;·&nbsp; ICT: B &nbsp;·&nbsp; Physics: C</div>
-    </div>
+    <div class="edu-card reveal"><div class="edu-year">2022 – 2026</div><div class="edu-degree">Bachelor of Computer Science</div><div class="edu-school">University of Ruhuna</div></div>
+    <div class="edu-card reveal d1"><div class="edu-year">2026 – Present</div><div class="edu-degree">Advanced AI & Software Engineering</div><div class="edu-school">C-Clarke International Institute</div></div>
+    <div class="edu-card reveal d2"><div class="edu-year">G.C.E. (A/L)</div><div class="edu-degree">Combined Mathematics, ICT & Physics</div><div class="edu-school">Prakramabahu National School, Polgahawela</div><div class="edu-detail">Combined Mathematics: A &nbsp;·&nbsp; ICT: B &nbsp;·&nbsp; Physics: C</div></div>
   </div>
 
-  <!-- CERTIFICATES -->
   <div style="margin-top:52px">
     <div class="section-label reveal" style="margin-bottom:24px">Certificates</div>
     <div class="certs-row">
-      <div class="cert-item reveal">
-        <div class="cert-badge">📜</div>
-        <div>
-          <div class="cert-title">Ultimate Guide to FastAPI and Backend Development</div>
-          <div class="cert-provider">Coursera</div>
-          <div class="cert-status">Ongoing</div>
-        </div>
-      </div>
-      <div class="cert-item reveal d1">
-        <div class="cert-badge">🧠</div>
-        <div>
-          <div class="cert-title">Deep Understanding About Deep Learning — Mike X Cohen</div>
-          <div class="cert-provider">Udemy</div>
-          <div class="cert-status">Ongoing</div>
-        </div>
-      </div>
+      <div class="cert-item reveal"><div class="cert-badge">🧠</div><div><div class="cert-title">Deep Understanding About Deep Learning — Mike X Cohen</div><div class="cert-provider">Udemy</div><div class="cert-status">Ongoing</div></div></div>
+      <div class="cert-item reveal d1"><div class="cert-badge">📜</div><div><div class="cert-title">IBM Machine Learning Professional Certificate</div><div class="cert-provider">Coursera</div><div class="cert-status">Ongoing</div></div></div>
     </div>
   </div>
 
-  <!-- INTERESTS -->
   <div style="margin-top:52px">
     <div class="section-label reveal" style="margin-bottom:24px">Interests</div>
     <div class="interests-row">
-      <div class="int-card reveal">
-        <div class="int-icon">♟</div>
-        <div class="int-name">Competitive Chess</div>
-        <div class="int-desc">Develops strategic thinking and analytical depth through active tournament participation.</div>
-      </div>
-      <div class="int-card reveal d1">
-        <div class="int-icon">🥋</div>
-        <div class="int-name">Taekwondo</div>
-        <div class="int-desc">Demonstrates discipline, focus, and long-term commitment through regular dedicated training.</div>
-      </div>
+      <div class="int-card reveal"><div class="int-icon">♟</div><div class="int-name">Competitive Chess</div><div class="int-desc">Develops strategic thinking and analytical depth through active tournament participation.</div></div>
+      <div class="int-card reveal d1"><div class="int-icon">🥋</div><div class="int-name">Taekwondo</div><div class="int-desc">Demonstrates discipline, focus, and long-term commitment through regular dedicated training.</div></div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="section-label reveal" style="justify-content:center;margin-bottom:28px">Get in touch</div>
-  <div class="reveal d1" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(.9rem,1.8vw,1.1rem);letter-spacing:6px;color:var(--muted);text-transform:uppercase;margin-bottom:28px">Open to opportunities & collaborations</div>
+  <div class="reveal d1" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(.9rem,1.8vw,1.1rem);letter-spacing:6px;color:var(--muted);text-transform:uppercase;margin-bottom:28px">Open to AI/ML opportunities & collaborations</div>
   <a href="mailto:indrajith12378@gmail.com" class="contact-email reveal d2">indrajith12378@gmail.com</a>
   <span class="contact-phone reveal d2">+94 71 734 0365</span>
   <div class="contact-sub reveal d3">BSc Computer Science · University of Ruhuna · Kurunegala, Sri Lanka</div>
   <div class="socials reveal d3">
-    <a href="#" class="social-link">GitHub</a>
+    <a href="https://github.com/AIndrajith" class="social-link" target="_blank" rel="noopener">GitHub</a>
     <a href="#" class="social-link">LinkedIn</a>
-    <a href="#" class="social-link">Twitter</a>
   </div>
 </section>
 
 <footer>
   <span>© 2026 Indrajith Deegalla</span>
-  <span>Python Developer · Full-Stack Engineer · Kurunegala, LK</span>
-  <span>v1.0</span>
+  <span>AI/ML Engineer · Python Developer · Kurunegala, LK</span>
+  <span>v1.1</span>
 </footer>
 
 <script>
+// 3D FACES
+const mk=(p,cls,st)=>{const d=document.createElement('div');d.className=cls;if(st)d.style.transform=st;p.appendChild(d);};
+const T=(h)=>[`translateZ(${h}px)`,`rotateY(180deg) translateZ(${h}px)`,`rotateY(-90deg) translateZ(${h}px)`,`rotateY(90deg) translateZ(${h}px)`,`rotateX(90deg) translateZ(${h}px)`,`rotateX(-90deg) translateZ(${h}px)`];
+document.querySelectorAll('.geo .cube').forEach(c=>['f-front','f-back','f-left','f-right','f-top','f-bottom'].forEach(n=>mk(c,'face '+n)));
+document.querySelectorAll('.avatar-3d').forEach(c=>T(70).forEach(t=>mk(c,'avatar-face',t)));
+document.querySelectorAll('.proj-3d').forEach(c=>T(40).forEach(t=>mk(c,'pf',t)));
+
 // CURSOR
 const dot=document.querySelector('.c-dot'),ring=document.querySelector('.c-ring');
 let mx=0,my=0,rx=0,ry=0;
@@ -532,17 +435,12 @@ for(let i=0;i<50;i++){
 }
 
 // MARQUEE
-const items=['FastAPI','React','Docker','Python','WebSockets','MySQL','JWT Auth','Tailwind CSS','CI/CD','REST APIs','PostgreSQL','MongoDB','GitHub Actions','AWS S3','Microservices'];
-const inner=document.getElementById('marqueeInner');
-inner.innerHTML=[...items,...items,...items,...items].map(t=>`<span class="marquee-item">${t} <span class="marquee-dot">◆</span></span>`).join('');
+const items=['Python','PyTorch','LangGraph','LangChain','RAG','Agentic AI','LLMs','Deep Learning','Computer Vision','FastAPI','Pydantic','scikit-learn','React','Docker','AWS S3'];
+document.getElementById('marqueeInner').innerHTML=[...items,...items,...items,...items].map(t=>`<span class="marquee-item">${t} <span class="marquee-dot">◆</span></span>`).join('');
 
 // SCROLL REVEAL
 const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
-
-// SKILL BARS
-const bo=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const b=x.target.querySelector('.skill-bar');if(b)b.style.width=b.dataset.pct+'%';}}),{threshold:.4});
-document.querySelectorAll('.skill-item').forEach(s=>bo.observe(s));
 
 // COUNTERS
 const co=new IntersectionObserver(e=>e.forEach(x=>{
@@ -562,4 +460,4 @@ document.addEventListener('mousemove',e=>{
 });
 </script>
 </body>
-</html>s
+</html>
